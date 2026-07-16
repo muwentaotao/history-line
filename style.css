@@ -1,0 +1,219 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  background-color: #f2f3f5;
+  color: #111111;
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* 背景层 */
+.site-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.site-bg-gradient {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 40% at 20% 85%, rgba(130,130,140,0.06) 0%, transparent 60%),
+    radial-gradient(ellipse 70% 35% at 70% 80%, rgba(120,120,130,0.05) 0%, transparent 55%),
+    radial-gradient(ellipse 60% 30% at 45% 78%, rgba(110,110,120,0.04) 0%, transparent 50%),
+    radial-gradient(ellipse 100% 55% at 50% 100%, rgba(210,215,220,0.18) 0%, transparent 55%),
+    linear-gradient(to top, rgba(225,230,235,0.25) 0%, transparent 22%),
+    linear-gradient(to bottom, #f2f3f5 0%, #ebedef 60%, #e8eaec 100%);
+}
+
+.site-bg-mist {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 100% 60% at 50% 100%, rgba(215,220,225,0.22) 0%, transparent 55%),
+    radial-gradient(ellipse 80% 50% at 20% 92%, rgba(205,210,215,0.16) 0%, transparent 48%),
+    radial-gradient(ellipse 75% 48% at 80% 88%, rgba(210,215,220,0.18) 0%, transparent 50%);
+}
+
+/* 页面内容 */
+.site-wrapper {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.site-header {
+  padding: 36px 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.site-brand {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  color: #888888;
+  text-transform: uppercase;
+}
+
+.site-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 56px 24px 140px;
+  text-align: center;
+}
+
+.site-title {
+  font-size: clamp(40px, 7vw, 72px);
+  font-weight: 200;
+  letter-spacing: 0.26em;
+  color: #111111;
+  margin-bottom: 22px;
+  line-height: 1.15;
+}
+
+.site-subtitle {
+  font-size: clamp(13px, 2.2vw, 16px);
+  font-weight: 300;
+  letter-spacing: 0.22em;
+  color: #555555;
+  margin-bottom: 80px;
+}
+
+/* 导航入口 */
+.site-nav {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  max-width: 480px;
+  padding: 0 24px;
+}
+
+.site-nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 20px;
+  padding: 44px 32px 56px;
+  cursor: pointer;
+  transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.03), 0 8px 32px rgba(0, 0, 0, 0.02);
+  text-decoration: none;
+  color: inherit;
+  position: relative;
+  overflow: hidden;
+}
+
+.site-nav-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(255,255,255,0.9), transparent);
+}
+
+.site-nav-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.06), 0 16px 48px rgba(0, 0, 0, 0.04);
+  background: rgba(255, 255, 255, 0.88);
+  border-color: rgba(0, 0, 0, 0.08);
+}
+
+.site-nav-label {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.25em;
+  color: #888888;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.site-nav-label::before {
+  content: '';
+  display: inline-block;
+  width: 18px;
+  height: 1px;
+  background: #888888;
+  opacity: 0.4;
+}
+
+.site-nav-title {
+  font-size: 20px;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  color: #111111;
+  margin-bottom: 14px;
+  line-height: 1.4;
+}
+
+.site-nav-desc {
+  font-size: 13.5px;
+  font-weight: 300;
+  line-height: 1.9;
+  color: #555555;
+  letter-spacing: 0.03em;
+}
+
+.site-footer {
+  padding: 32px 48px;
+  text-align: center;
+}
+
+.site-footer p {
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  color: #888888;
+}
+
+/* 移动端适配 */
+@media (max-width: 768px) {
+  .site-header {
+    padding: 24px 24px;
+  }
+
+  .site-main {
+    padding: 40px 20px 100px;
+  }
+
+  .site-subtitle {
+    margin-bottom: 56px;
+  }
+
+  .site-nav-item {
+    padding: 36px 24px 44px;
+  }
+
+  .site-footer {
+    padding: 24px;
+  }
+}
